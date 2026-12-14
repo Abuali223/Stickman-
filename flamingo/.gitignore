@@ -1,0 +1,6 @@
+seg/
+stills/
+silent.mp4
+*.part.mp4
+audio/*.wav
+audio/*.mp3
