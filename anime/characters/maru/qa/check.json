@@ -1,0 +1,182 @@
+{
+ "ahoge": {
+  "file": "ahoge.png",
+  "redo": [],
+  "notes": []
+ },
+ "arm_L": {
+  "file": "arm_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "arm_R_fore": {
+  "file": "arm_R_fore.png",
+  "redo": [],
+  "notes": []
+ },
+ "arm_R_upper": {
+  "file": "arm_R_upper.png",
+  "redo": [],
+  "notes": []
+ },
+ "bangs": {
+  "file": "bangs.png",
+  "redo": [],
+  "notes": []
+ },
+ "blush": {
+  "file": "blush.png",
+  "redo": [],
+  "notes": []
+ },
+ "body": {
+  "file": "body.png",
+  "redo": [],
+  "notes": []
+ },
+ "brow_L": {
+  "file": "brow_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "brow_R": {
+  "file": "brow_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "ear_L": {
+  "file": "ear_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "ear_R": {
+  "file": "ear_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_closed_L": {
+  "file": "eye_closed_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_closed_R": {
+  "file": "eye_closed_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_smile_L": {
+  "file": "eye_smile_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_smile_R": {
+  "file": "eye_smile_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_star_L": {
+  "file": "eye_star_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_star_R": {
+  "file": "eye_star_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_white_L": {
+  "file": "eye_white_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "eye_white_R": {
+  "file": "eye_white_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "face_base": {
+  "file": "face_base.png",
+  "redo": [],
+  "notes": []
+ },
+ "hand_R_open": {
+  "file": "hand_R_open.png",
+  "redo": [],
+  "notes": []
+ },
+ "hand_R_point": {
+  "file": "hand_R_point.png",
+  "redo": [],
+  "notes": []
+ },
+ "hand_R_relaxed": {
+  "file": "hand_R_relaxed.png",
+  "redo": [],
+  "notes": []
+ },
+ "highlight_L": {
+  "file": "highlight_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "highlight_R": {
+  "file": "highlight_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "iris_L": {
+  "file": "iris_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "iris_R": {
+  "file": "iris_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "lash_upper_L": {
+  "file": "lash_upper_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "lash_upper_R": {
+  "file": "lash_upper_R.png",
+  "redo": [],
+  "notes": []
+ },
+ "mouth_cavity": {
+  "file": "mouth_cavity.png",
+  "redo": [],
+  "notes": []
+ },
+ "mouth_closed": {
+  "file": "mouth_closed.png",
+  "redo": [],
+  "notes": []
+ },
+ "mouth_tongue": {
+  "file": "mouth_tongue.png",
+  "redo": [],
+  "notes": []
+ },
+ "nose": {
+  "file": "nose.png",
+  "redo": [],
+  "notes": []
+ },
+ "rear_hair": {
+  "file": "rear_hair.png",
+  "redo": [],
+  "notes": []
+ },
+ "side_hair_L": {
+  "file": "side_hair_L.png",
+  "redo": [],
+  "notes": []
+ },
+ "side_hair_R": {
+  "file": "side_hair_R.png",
+  "redo": [],
+  "notes": []
+ }
+}
