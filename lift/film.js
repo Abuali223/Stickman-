@@ -16,8 +16,8 @@ const stepK=(t,k)=>{let v=k[0][1];for(const [a,b] of k)if(t>=a)v=b;return v};   
 function clockAt(x,cx,cy,r,h,m,t){const sec=Math.floor(t)%60;drawClock(x,cx,cy,r,sec/60*6.283,(m+sec/60)/60*6.283,((h%12)+m/60)/12*6.283)}
 
 // ---------- the story's switches ----------
-function dark(t){if(t<T.flick0)return 0;if(t<T.out)return stepK(t,[[14.75,0],[14.8,.8],[14.85,.15],[14.93,.9],[15.0,.35],[15.08,1]]);
- if(t<T.on)return 1;return stepK(t,[[34.58,1],[34.6,.15],[34.66,.85],[34.72,.1],[34.8,.6],[34.86,0]])}
+function dark(t){if(t<T.flick0)return 0;if(t<T.out)return stepK(t,[[14.75,0],[14.82,.85],[14.98,.12],[15.12,1]]);
+ if(t<T.on)return 1;return stepK(t,[[34.58,1],[34.62,.2],[34.74,.8],[34.86,0]])}
 function floorNo(t){if(t<13.55)return 'G';if(t<14.1)return '1';if(t<14.6)return '2';if(t<15.0)return '3';if(t<35.5)return '4';if(t<35.9)return '5';if(t<36.3)return '6';return '7'}
 const moving=t=>(t>13.45&&t<T.out)||(t>35.35&&t<36.45);
 function carY(t){const s=T.stop;if(t<s)return 150+(s-t)*620;const u=t-s;return 150-46*Math.exp(-5.5*u)*Math.sin(u*22)}
@@ -109,19 +109,19 @@ function drawShaft(x,t){
 // ================= PEOPLE =================
 const WALK={
  g0:makeWalk({pts:[[-1180,HF],[-40,HF]],t0:-.7,t1:3.2,steps:7,s:SH}),
- g1:makeWalk({pts:[[-40,HF],[540,HF]],t0:9.0,t1:9.95,steps:3,s:SH}),
+ g1:makeWalk({pts:[[60,HF],[540,HF]],t0:8.5,t1:9.98,steps:4,s:SH}),
  mc:makeWalk({pts:[[1330,CF],[MIAX,CF]],t0:10.55,t1:12.2,steps:4,s:SC}),
  s7:makeWalk({pts:[[150,HF],[-380,HF]],t0:40.3,t1:41.95,steps:4,s:SH}),
  m7:makeWalk({pts:[[470,HF],[-130,HF]],t0:42.1,t1:43.6,steps:4,s:SH})};
 function person(x,id,ch,p,cam,floorY,rim='rgba(255,196,150,1)',side=1,shw=118){softShadow(x,p.x,floorY+6,shw*p.s,13*p.s,.36);return actor(x,id,ch,p,cam,rim,side)}
 
 // --- hall G: Sam, late, finds the lift
-function samG(t){const w=t<9?WALK.g0:WALK.g1,q=w.at(t);
+function samG(t){const w=t<8.6?WALK.g0:WALK.g1,q=w.at(t);
  const p={x:q.c[0],y:standY(q.c[1],q.s),s:q.s,face:1,breath:t*(t<9?3.4:3),
   look:kf(t,[[0,.35],[3.0,.35],[3.3,.6],[4.25,-.55],[5.2,-.55],[5.5,.55]]),lookY:kf(t,[[0,0],[4.1,0],[4.35,-.85],[5.2,-.85],[5.5,0]]),
   brow:kf(t,[[0,.45],[8.7,.45],[8.95,.9],[10,.7]]),sad:kf(t,[[0,.35],[8.7,.35],[8.95,0]]),mouth:kf(t,[[0,-.3],[8.7,-.3],[8.95,.7]]),mouthW:22,blink:blinkAt(t,[1.6,4.0,5.45,7.9])};
  walkPose(p,q);
- const r=ease(seg(t,3.3,3.5))*(1-ease(seg(t,3.75,4.0)));p._press=r;
+ const r=ease(seg(t,3.1,3.5))*(1-ease(seg(t,3.75,4.15)));p._press=r;
  if(r>0){const tg=w2l(p,BTN_G);p.hands=Object.assign(p.hands||{},{r:[lerp(97.5,tg[0],r),lerp(220,tg[1],r)]});p.showH={r:true}}
  return p}
 
@@ -137,7 +137,9 @@ function sitPose(x,face,t){const p={x,y:SITF-252*SC,s:SC,face,breath:t*2.2,brow:
 function sitShoes(x,ch,p){x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);x.fillStyle=ch.shoe;x.beginPath();x.roundRect(-128-58,222,78,28,13);x.roundRect(128-20,222,78,28,13);x.fill();x.restore()}
 function samC(t){
  if(t>=31.5){const p=sitPose(330,1,t);p.blink=blinkAt(t,[32.3,35.2]);
-  if(t<34.58){p.look=.75;p.lookY=.1;p.open=talk(t,31.75,32.7,10);p.laugh=t>33.5;if(p.laugh){p.open=.4+.2*Math.abs(Math.sin(t*9));p.headY=-4*Math.abs(Math.sin(t*9))}}
+  if(t<34.58){p.look=.75;p.lookY=.1;p.open=talk(t,31.75,32.7,10);
+   const gk=ease(seg(t,31.55,31.9))*(1-ease(seg(t,32.65,33.0)));if(gk>0){p.hands={r:[lerp(97.5,150+Math.sin(t*6)*18,gk),lerp(220,150+Math.cos(t*6)*12,gk)]};p.showH={r:gk>.3}}
+  p.laugh=t>33.5;if(p.laugh){p.open=.4+.2*Math.abs(Math.sin(t*9));p.headY=-4*Math.abs(Math.sin(t*9))}}
   else{p.look=kf(t,[[34.58,.3],[34.75,0],[35.6,0],[35.85,.75]]);p.lookY=kf(t,[[34.58,0],[34.72,-.9],[35.6,-.9],[35.85,0]]);p.wide=kf(t,[[34.6,0],[34.75,.7],[35.6,.7],[35.85,0]]);
    p.open=kf(t,[[34.6,0],[34.75,.3],[35.5,.3],[35.7,0]]);p.brow=kf(t,[[34.6,.45],[34.75,1],[35.7,.6]]);p.mouth=kf(t,[[35.6,.5],[35.9,.85]])}
   return p}
@@ -157,7 +159,9 @@ function samC(t){
  return p}
 function miaC(t){
  if(t>=31.5){const p=sitPose(750,-1,t);p.blink=blinkAt(t,[31.9,34.1,36.2]);
-  if(t<34.58){p.look=-.75;p.lookY=.1;p.open=talk(t,32.75,33.45,9);p.laugh=t>33.45;if(p.laugh){p.open=.45+.2*Math.abs(Math.sin(t*10));p.headY=-5*Math.abs(Math.sin(t*10));p.tilt=.06*Math.sin(t*10)}}
+  if(t<34.58){p.look=-.75;p.lookY=.1;p.open=talk(t,32.75,33.45,9);
+   const mk=ease(seg(t,32.6,32.9))*(1-ease(seg(t,33.4,33.75)));if(mk>0){p.hands={l:[lerp(-97.5,-150-Math.sin(t*7)*16,mk),lerp(220,140+Math.cos(t*7)*12,mk)]};p.showH={l:mk>.3}}
+  p.laugh=t>33.45;if(p.laugh){p.open=.45+.2*Math.abs(Math.sin(t*10));p.headY=-5*Math.abs(Math.sin(t*10));p.tilt=.06*Math.sin(t*10)}}
   else{p.look=kf(t,[[34.58,-.3],[34.75,0],[35.6,0],[35.85,-.75]]);p.lookY=kf(t,[[34.58,0],[34.72,-.9],[35.6,-.9],[35.85,0]]);p.wide=kf(t,[[34.6,0],[34.75,.8],[35.6,.8],[35.85,0]]);
    p.open=kf(t,[[34.6,0],[34.75,.3],[35.5,.3],[35.7,0]]);p.brow=kf(t,[[34.6,.45],[34.75,1],[35.7,.6]]);p.mouth=kf(t,[[35.6,.5],[35.9,.85]])}
   return p}
@@ -175,7 +179,7 @@ function miaC(t){
 function samH7(t){
  if(t<39.0)return {x:420,y:standY(IF,SI),s:SI,face:1,breath:t*2.2,look:kf(t,[[36.8,.15],[37.55,.15],[37.75,.7],[38.4,.7],[38.6,.1]]),brow:kf(t,[[36.8,.4],[37.3,.7]]),mouth:.7,mouthW:24,blink:blinkAt(t,[37.2,38.7])};
  if(t<40.3){const p={x:150,y:standY(HF,SH),s:SH,face:1,breath:t*2.2,look:.8,lookY:-.05,brow:.6,mouth:.85,mouthW:26,blink:blinkAt(t,[39.9])};
-  const k=ease(seg(t,39.1,39.4))*(1-ease(seg(t,40.0,40.28)));p.hands={r:[lerp(97.5,165+Math.sin(t*13)*14,k),lerp(220,-80,k)]};p._wave=k;return p}
+  const k=ease(seg(t,39.0,39.5))*(1-ease(seg(t,39.85,40.28)));p.hands={r:[lerp(97.5,165+Math.sin(t*13)*14,k),lerp(220,-80,k)]};p._wave=k;return p}
  const q=WALK.s7.at(t),p={x:q.c[0],y:standY(q.c[1],q.s),s:q.s,face:-1,breath:t*2.4,look:-.25,brow:.4,mouth:.6,mouthW:24,blink:blinkAt(t,[41.3,43.0,46.0,48.6,50.4])};
  walkPose(p,q);
  if(t>=42.1&&t<44.5){p.look=kf(t,[[42.1,-.25],[43.25,-.25],[43.4,.8],[43.65,.8],[43.8,-.3],[43.95,-.3],[44.1,.9]]);p.wide=kf(t,[[43.9,0],[44.15,.6]]);p.brow=kf(t,[[43.3,.4],[43.5,.8]])}
@@ -229,7 +233,7 @@ const CAMS=[
  (u,t)=>({x:450,y:1105,z:lerp(1.5,1.58,u),b:[5,0]}),                            // 9 the joke
  (u,t)=>({x:722,y:1030,z:lerp(2.5,2.66,u),b:[14,0]}),                           // 10 she laughs
  (u,t)=>({x:535,y:1120,z:lerp(1.3,1.37,u),b:[4,0]}),                            // 11 he laughs
- (u,t)=>({x:540,y:1400,z:lerp(1.24,1.3,u),b:[3,0]}),                            // 12 ten minutes later
+ (u,t)=>({x:lerp(515,565,u),y:lerp(1425,1375,u),z:lerp(1.18,1.36,ease(u)),b:[3,0]}),                            // 12 ten minutes later
  (u,t)=>({x:540,y:1160,z:lerp(1.0,1.05,u),b:[1.5,0]}),                          // 13 lights back on
  (u,t)=>({x:540,y:1060,z:lerp(1.02,1.07,u),b:[0,0]}),                           // 14 hall 7: doors open
  (u,t)=>({x:400,y:1085,z:1.22,b:[1,0]}),                                        // 15 goodbye wave
@@ -247,7 +251,7 @@ FILM={dur:51.6,cuts:[0,120,183,258,300,402,483,552,666,762,858,897,945,1032,1104
  plants(){return {sam0:WALK.g0.plants(),sam1:WALK.g1.plants(),mia:WALK.mc.plants(),sam7:WALK.s7.plants(),mia7:WALK.m7.plants()}}};
 
 // sound events on the picture's clock
-say(3.45,'btn');for(const s of [5,6,7,8])say(s,'tick');say(8.72,'ding');say(8.8,'slide');say(12.85,'slide');say(13.3,'thud');
+say(3.5,'btn');for(const s of [5,6,7,8])say(s,'tick');say(8.72,'ding');say(8.8,'slide');say(12.85,'slide');say(13.3,'thud');
 say(13.45,'motor');say(14.75,'buzz');say(15.12,'power');say(T.stop,'jolt');say(17.3,'creak');say(18.0,'creak');
 for(const [pt] of PRESS)say(pt,'press');say(24.95,'sigh');say(31.5,'cloth');
 say(T.on,'ding');say(34.6,'powerup');say(35.35,'motor');say(36.6,'ding2');say(36.95,'slide');say(49.2,'doorlight');

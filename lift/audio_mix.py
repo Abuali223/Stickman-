@@ -84,3 +84,18 @@ if VOICE:
     m.voice(VOICE, at=.5)
 # ---- TO HERE ----
 m.write("audio.wav")
+
+# Final level for Shorts: a gentle compressor and limiter so the voice's peaks do not hold the
+# whole mix down, then a two-pass loudness match to -16 LUFS with true peak under -1.5 dBFS.
+import json as _json, re as _re, subprocess as _sp
+from common import ffmpeg as _ff
+_pre = "acompressor=threshold=-24dB:ratio=3:attack=5:release=160:makeup=4dB,alimiter=limit=0.7:attack=3:release=80:level=false"
+_ln = "loudnorm=I=-16:TP=-1.5:LRA=11"
+_r = _sp.run([_ff(), "-hide_banner", "-i", "audio.wav", "-af", f"{_pre},{_ln}:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+_m = _json.loads(_r[_r.rfind("{"):_r.rfind("}") + 1])
+_two = f"{_ln}:measured_I={_m['input_i']}:measured_TP={_m['input_tp']}:measured_LRA={_m['input_lra']}:measured_thresh={_m['input_thresh']}:offset={_m['target_offset']}:linear=true"
+_sp.run([_ff(), "-y", "-loglevel", "error", "-i", "audio.wav", "-af", f"{_pre},{_two}", "-ar", "44100", "-c:a", "pcm_s16le", "audio_n.wav"], check=True)
+os.replace("audio_n.wav", "audio.wav")
+_r = _sp.run([_ff(), "-hide_banner", "-i", "audio.wav", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+_t = _r[_r.rfind("Summary:"):]
+print("final level", _re.findall(r"I:\s+(-?[\d.]+) LUFS", _t), "peak", _re.findall(r"Peak:\s+(-?[\d.]+)", _t))
