@@ -1,0 +1,8 @@
+# build leftovers: the finished lift.mp4 is kept, these are rebuilt by tools/build.py
+shots/
+silent.mp4
+audio.wav
+list.txt
+.sfxcache/
+__pycache__/
+tools/__pycache__/
