@@ -12,9 +12,14 @@
 - Caption: one lowercase English "pov: ..." line, white with a black outline, at the top for the whole video, with an emoji.
 - No narrator by default. Use playful music, cartoon sound effects and short reactions.
 - The sample is for format and look only. Every story must be original: never reuse its premise.
+- Dialogue variant (the user asked for it in Dec 2026, first used in `pizza/`): the characters talk, voiced by ElevenLabs. Subtitles go at the bottom: white with a black outline, a few words at a time, the spoken word in yellow, above the Shorts UI (about y 1440). Mouths move with the voice. The `pov:` caption stays at the top.
 
 ## Channel defaults so far
 - Narrator voice (only for narrated videos): ElevenLabs "Ethan – Energetic YouTube Narrator" (voice_id `uB5dGadiIOtRLnqbQl9M`), model eleven_v4, one take per script.
+- Character voices for dialogue videos (ElevenLabs, eleven_v4, one take per line):
+  - clever, quirky schemer: "Sheldon - Quirky, Clever, Enthusiastic" (voice_id `ujcXHLWtGPYXnqBoMBgg`);
+  - gruff, deadpan guy: "Jacob L. - Gritty Mobster & Crime Boss" (voice_id `HL5gV63zyFQqj0CXhajI`).
+  - In `pizza/`, `make_dialog.py` places each line on the film's clock and writes `dialog.js` (words, subtitle chunks, mouth envelope) and `dialog.json` (for the mix).
 - Videos are YouTube Shorts: vertical 9:16, 1080x1920.
 - Channel name idea: StickFacts.
 - Each video lives in its own folder here (`flamingo/`, `glow/`, `lift/`), with an `upload.md` holding the title, description and tags.
