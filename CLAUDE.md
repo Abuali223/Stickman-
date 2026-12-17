@@ -20,6 +20,7 @@
   - clever, quirky schemer: "Sheldon - Quirky, Clever, Enthusiastic" (voice_id `ujcXHLWtGPYXnqBoMBgg`);
   - gruff, deadpan guy: "Jacob L. - Gritty Mobster & Crime Boss" (voice_id `HL5gV63zyFQqj0CXhajI`).
   - laid-back, chill dude (used for the shark in `shark/`): "Jerry B. - California Surfer Dude | Laid-Back & Effortlessly Cool" (voice_id `rHWSYoq8UlV0YIBKMryp`).
+  - sweet grandma (used in `bail/`): "Grandma Muffins Oxley" (voice_id `vFLqXa8bgbofGarf6fZh`).
   - Dialogue shorts can be short and punchy, about 17-25 s (like the user's second sample, Dec 2026); `shark/` is 22.5 s.
   - In `pizza/`, `make_dialog.py` places each line on the film's clock and writes `dialog.js` (words, subtitle chunks, mouth envelope) and `dialog.json` (for the mix).
 - Videos are YouTube Shorts: vertical 9:16, 1080x1920.

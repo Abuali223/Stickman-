@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas>
+<script src=core.js></script><script src=motion.js></script><script src=dialog.js></script><script src=film.js></script>
+<script>
+// the caption font and the emoji font must be ready before the first frame
+const PF=new FontFace('Pop','url(fonts/Poppins-Bold.ttf)');
+PF.load().then(f=>{document.fonts.add(f);return document.fonts.load('64px "Noto Color Emoji"','\u{1F976}')}).catch(e=>console.log('font',e)).finally(()=>bootFilm());
+</script>
