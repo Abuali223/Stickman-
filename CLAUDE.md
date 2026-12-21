@@ -11,6 +11,7 @@
 - Story: a clever scheme or everyday situation that ends with a twist.
 - Caption: one lowercase English "pov: ..." line, white with a black outline, at the top for the whole video, with an emoji.
 - No narrator by default. Use playful music, cartoon sound effects and short reactions.
+- Hook (from the user, Dec 2026): the first 5 s must hold viewers. Open in the middle of the gag on frame 1 (no walk-in from off-screen), with a sound hit on the first frame. The signs should make the scheme readable within 1-2 s, the first payoff should land by about 2.5 s, and an open question should hold past 5 s. A last frame that loops into the first helps rewatches.
 - The sample is for format and look only. Every story must be original: never reuse its premise.
 - Dialogue variant (the user asked for it in Dec 2026, first used in `pizza/`): the characters talk, voiced by ElevenLabs. Subtitles go at the bottom: white with a black outline, a few words at a time, the spoken word in yellow, above the Shorts UI (about y 1440). Mouths move with the voice. The `pov:` caption stays at the top.
 
