@@ -1,0 +1,8 @@
+shots/
+silent.mp4
+audio.wav
+list.txt
+.sfxcache/
+__pycache__/
+tools/__pycache__/
+node_modules/

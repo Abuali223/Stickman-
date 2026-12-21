@@ -23,6 +23,7 @@
   - sweet grandma (used in `bail/`): "Grandma Muffins Oxley" (voice_id `vFLqXa8bgbofGarf6fZh`).
   - Dialogue shorts can be short and punchy, about 17-25 s (like the user's second sample, Dec 2026); `shark/` is 22.5 s.
   - In `pizza/`, `make_dialog.py` places each line on the film's clock and writes `dialog.js` (words, subtitle chunks, mouth envelope) and `dialog.json` (for the mix).
+- Best performer so far: the wordless series "pov: the smartest business duo in town" (Purple the schemer, Red the seller). Part 1 is `umbrella/`, part 2 is `chili/` (10.2k views in 10 h). The user asked to keep making new parts with the same duo, the same music and the same look, each with a new scheme and a twist.
 - Videos are YouTube Shorts: vertical 9:16, 1080x1920.
 - Channel name idea: StickFacts.
 - Each video lives in its own folder here (`flamingo/`, `glow/`, `lift/`), with an `upload.md` holding the title, description and tags.
